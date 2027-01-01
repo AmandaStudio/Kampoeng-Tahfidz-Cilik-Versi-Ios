@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampoeng Tahfidz Cilik - Portal Wali Santri & Rapor Tahfidz</title>
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-dark: #064e3b;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+
+    /* Header Sejajar dengan Kontainer Utama */
+    header {
+      max-width: 960px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #065f46 0%, #047857 100%);
+      color: #fff; padding: 22px 16px 26px; text-align: center;
+      border-bottom-left-radius: 22px; border-bottom-right-radius: 22px;
+      border-bottom: 4px solid #f59e0b;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.2);
+    }
+    .pill-yayasan {
+      display: inline-block; background: rgba(0, 0, 0, 0.22);
+      color: #fde68a; border: 1px solid rgba(253, 230, 138, 0.4);
+      padding: 4px 14px; border-radius: 99px; font-size: 0.78rem; font-weight: 600;
+      margin-bottom: 8px;
+    }
+    header h1 { margin: 0; font-size: 1.65rem; font-weight: 800; letter-spacing: 0.2px; }
+    header p { margin: 4px 0 0; font-size: 0.88rem; opacity: 0.92; }
+
+    .container { max-width: 960px; margin: 16px auto; padding: 0 14px; }
+
+    .status-banner {
+      background: #ffffff; border: 1px solid #e2e8f0; color: #1e293b;
+      padding: 12px 16px; border-radius: 14px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .status-info strong { display: block; font-size: 0.9rem; color: #0f172a; }
+    .status-info span { font-size: 0.78rem; color: #64748b; }
+
+    .btn {
+      border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+      font-weight: 700; font-size: 0.82rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: #047857; color: #fff; }
+    .btn-primary:hover { background: #065f46; }
+    .btn-accent { background: #f59e0b; color: #fff; box-shadow: 0 2px 6px rgba(245,158,11,0.35); }
+    .btn-outline { background: #fff; color: #065f46; border: 1px solid #cbd5e1; }
+    .btn-danger { background: #dc2626; color: #fff; }
+
+    /* Grid Menu Responsif: 2 Kolom di HP, 4 Kolom di Laptop/Desktop */
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .grid-menu { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .card-menu {
+      border-radius: 16px; padding: 20px 12px 18px; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; position: relative;
+      text-align: center; color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .card-menu:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0,0,0,0.13); }
+
+    .card-red    { background: linear-gradient(145deg, #f87171, #ef4444); }
+    .card-blue   { background: linear-gradient(145deg, #38bdf8, #0284c7); }
+    .card-green  { background: linear-gradient(145deg, #34d399, #059669); }
+    .card-amber  { background: linear-gradient(145deg, #fbbf24, #d97706); }
+    .card-indigo { background: linear-gradient(145deg, #818cf8, #4f46e5); }
+    .card-pink   { background: linear-gradient(145deg, #f472b6, #db2777); }
+    .card-teal   { background: linear-gradient(145deg, #2dd4bf, #0d9488); }
+    .card-orange { background: linear-gradient(145deg, #fb923c, #ea580c); }
+
+    .card-menu .icon-circle {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .card-menu h3 { margin: 0 0 4px; font-size: 0.98rem; font-weight: 700; color: #ffffff; }
+    .card-menu p { margin: 0; font-size: 0.76rem; color: rgba(255, 255, 255, 0.92); line-height: 1.3; }
+
+    .badge-ppdb {
+      position: absolute; top: 8px; right: 8px;
+      background: #fef08a; color: #854d0e;
+      font-size: 0.66rem; padding: 2px 8px; border-radius: 99px; font-weight: 800;
+    }
+    .badge-lock {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(15, 23, 42, 0.35); color: #ffffff;
+      font-size: 0.65rem; padding: 2px 8px; border-radius: 99px; font-weight: 600;
+    }
+
+    .section { display: none; background: var(--card); padding: 20px; border-radius: 14px; border: 1px solid var(--border); }
+    .section.active { display: block; }
+    #beranda.section { background: transparent; border: none; padding: 0; }
+    .back-btn { margin-bottom: 14px; background: #e2e8f0; color: #1e293b; }
+    h2.sec-title { margin-top: 0; font-size: 1.15rem; color: #065f46; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    /* Kartu Profil & Foto Santri di Halaman Pribadi */
+    .santri-hero-card {
+      display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, #f0fdfa, #ecfdf5);
+      border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    }
+    .santri-foto-avatar {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #047857; background: #cbd5e1; flex-shrink: 0;
+    }
+    .santri-foto-rapor {
+      width: 76px; height: 94px; object-fit: cover; border-radius: 6px;
+      border: 1.5px solid #0f766e; background: #f8fafc;
+    }
+
+    /* Styling Format Rapor Tahfidz dengan Logo Yayasan */
+    .rapor-box { border: 2px solid #0f766e; border-radius: 10px; padding: 20px; background: #fff; margin-top: 10px; overflow-x: auto; }
+    .rapor-kop {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      border-bottom: 3px double #0f766e; padding-bottom: 12px; margin-bottom: 16px; text-align: center;
+    }
+    .rapor-kop img.logo-yayasan {
+      width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;
+    }
+    .rapor-kop h3 { margin: 2px 0; font-size: 1.2rem; color: #0f766e; text-transform: uppercase; }
+    .rapor-kop p { margin: 2px 0; font-size: 0.8rem; color: #475569; }
+    .rapor-identitas-wrap {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 14px;
+    }
+    .rapor-identitas { width: 100%; font-size: 0.85rem; border-collapse: collapse; }
+    .rapor-identitas td { padding: 4px 6px; vertical-align: top; }
+    .rapor-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.83rem; }
+    .rapor-table th, .rapor-table td { border: 1px solid #94a3b8; padding: 7px; text-align: left; }
+    .rapor-table th { background: #f0fdfa; color: #115e59; text-align: center; }
+    .text-center { text-align: center !important; }
+    .saran-box {
+      background: #f8fafc; border-left: 4px solid #0f766e; border: 1px solid #cbd5e1;
+      border-left-width: 4px; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 0.85rem;
+    }
+    .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-top: 20px; font-size: 0.82rem; }
+    .ttd-space { height: 52px; }
+    footer { text-align: center; padding: 18px 12px; font-size: 0.8rem; color: var(--muted); }
+
+    @media print {
+      body * { visibility: hidden; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      #areaCetakRapor, #areaCetakRapor * { visibility: visible; }
+      #areaCetakRapor { position: absolute; left: 0; top: 0; width: 100%; border: none; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+
+  </head>
+<body>
+
+<header class="no-print">
+  <div class="pill-yayasan">Yayasan Qoiman Qurroul Quran • NPSN 76712737</div>
+  <h1>Kampoeng Tahfidz Cilik</h1>
+  <p>Portal Informasi Pesantren &amp; Laporan Wali Santri</p>
+</header>
+
+<div class="container">
+  <div class="status-banner no-print">
+    <div class="status-info" id="statusModeText">
+      <strong>Mode Pengunjung Umum</strong>
+      <span>Login NIS untuk melihat rapor pribadi santri</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn btn-accent" id="btnHeaderLogin" onclick="bukaHalaman('loginWali')">Login Wali</button>
+      <button class="btn btn-danger" id="btnLogout" style="display:none;" onclick="logoutAkun()">Keluar</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN BERANDA (8 KARTU BERWARNA) -->
+  <div id="beranda" class="section active">
+    <div class="grid-menu">
+      <div class="card-menu card-red" onclick="bukaHalaman('ppdb')">
+        <span class="badge-ppdb">PPDB Buka</span>
+        <div class="icon-circle">📝</div>
+        <h3>Menu Daftar Santri Baru</h3>
+        <p>Formulir pendaftaran PPDB santri baru</p>
+      </div>
+
+      <div class="card-menu card-blue" onclick="bukaHalaman('prestasi')">
+        <div class="icon-circle">🏆</div>
+        <h3>Prestasi &amp; Berita</h3>
+        <p>Capaian umum &amp; kegiatan pesantren</p>
+      </div>
+
+      <div class="card-menu card-green" onclick="bukaHalaman('program')">
+        <div class="icon-circle">📅</div>
+        <h3>Program &amp; Jadwal</h3>
+        <p>Kurikulum SDIT &amp; jam survei</p>
+      </div>
+
+      <div class="card-menu card-amber" onclick="bukaHalaman('profil')">
+        <div class="icon-circle">🕌</div>
+        <h3>Profil &amp; Kontak</h3>
+        <p>Identitas yayasan, alamat &amp; WA</p>
+      </div>
+
+      <div class="card-menu card-indigo" onclick="aksesMenuSantri('rapor')">
+        <span class="badge-lock" id="lock-rapor">🔒 Login NIS</span>
+        <div class="icon-circle">📖</div>
+        <h3>Rapor Tahfidz</h3>
+        <p>Hafalan pribadi ananda</p>
+      </div>
+
+      <div class="card-menu card-pink" onclick="aksesMenuSantri('absensi')">
+        <span class="badge-lock" id="lock-absensi">🔒 Login NIS</span>
+        <div class="icon-circle">✅</div>
+        <h3>Absensi &amp; Adab</h3>
+        <p>Kehadiran &amp; ibadah harian anak</p>
+      </div>
+
+      <div class="card-menu card-teal" onclick="aksesMenuSantri('infaq')">
+        <span class="badge-lock" id="lock-infaq">🔒 Login NIS</span>
+        <div class="icon-circle">💳</div>
+        <h3>Status Infaq</h3>
+        <p>Administrasi bulanan santri</p>
+      </div>
+
+      <div class="card-menu card-orange" onclick="aksesMenuSantri('penghubung')">
+        <span class="badge-lock" id="lock-penghubung">🔒 Login NIS</span>
+        <div class="icon-circle">💬</div>
+        <h3>Buku Penghubung</h3>
+        <p>Catatan khusus dari ustadz</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-outline" style="font-size:0.78rem;" onclick="bukaHalaman('adminPanel')">⚙️ Panel Admin Ustadz</button>
+    </div>
+  </div>
+ 
+ <!-- HALAMAN LOGIN WALI SANTRI -->
+  <div id="loginWali" class="section">
+    <button class="btn back-btn" onclick="bukaHalaman('beranda')">← Beranda</button>
+    <h2 class="sec-title">🔑 Login Wali Santri</h2>
+    <p style="font-size:0.88rem;color:var(--muted);">Silakan masukkan <strong>Nomor Induk Santri (NIS)</strong> dan kata sandi untuk melihat Rapor Tahfidz pribadi putra/putri Anda.</p>
+    
+    <div class="grid-2">
+      <div>
+        <div class="form-group">
+          <label>User ID (Nomor NIS Santri)</label>
+          <input type="text" id="loginNis" placeholder="Contoh: 2026001" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Masukkan kata sandi" />
+        </div>
+        <button class="btn btn-primary" onclick="prosesLoginWali()">Masuk ke Portal Santri →</button>
+        <p style="font-size:0.82rem;margin-top:10px;">
+          Lupa Password? <a href="javascript:void(0)" onclick="toggleResetForm()" style="color:var(--primary);font-weight:600;">Reset di sini</a>
+        </p>
+
+        <div id="formResetPass" style="display:none;background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #cbd5e1;margin-top:10px;">
+          <h4 style="margin:0 0 8px;">Reset Password Wali Santri</h4>
+          <div class="form-group">
+            <label>Nomor Induk Santri (NIS)</label>
+            <input type="text" id="resetNis" placeholder="Nomor NIS" />
+          </div>
+          <div class="form-group">
+            <label>Nama Lengkap Santri (Verifikasi)</label>
+            <input type="text" id="resetNama" placeholder="Sesuai data pendaftaran" />
+          </div>
+          <div class="form-group">
+            <label>Password Baru</label>
+            <input type="password" id="resetPassBaru" placeholder="Password baru" />
+          </div>
+          <button class="btn btn-accent" onclick="prosesResetPassword()">Simpan Password Baru</button>
+        </div>
+      </div>
+
+      <div style="background:#f0fdfa;padding:14px;border-radius:8px;border:1px solid #99f6e4;font-size:0.85rem;">
+        <strong>Akun Uji Coba (Demo):</strong>
+        <ul style="padding-left:18px;margin:8px 0;">
+          <li><strong>Wali Santri 1</strong> (Muhammad Fatih Al-Ghifari):<br>NIS <code>2026001</code> | Sandi: <code>123456</code></li>
+          <li style="margin-top:6px;"><strong>Wali Santri 2</strong> (Aisyah Humaira Putri):<br>NIS <code>2026002</code> | Sandi: <code>123456</code></li>
+          <li style="margin-top:6px;"><strong>Admin Ustadz</strong> (Kelola NIS & Input Rapor):<br>ID <code>admin</code> | Sandi: <code>admin123</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- HALAMAN LAPORAN & RAPOR TAHFIDZ PRIBADI SANTRI -->
+    <!-- HALAMAN LAPORAN & RAPOR TAHFIDZ PRIBADI SANTRI -->
+  <div id="laporanSantri" class="section">
+    <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <button class="btn back-btn" style="margin:0;" onclick="bukaHalaman('beranda')">← Beranda</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="gantiTabLaporan('rapor')">📖 Rapor Tahfidz</button>
+        <button class="btn btn-outline" onclick="gantiTabLaporan('absensi')">✅ Absensi &amp; Adab</button>
+        <button class="btn btn-outline" onclick="gantiTabLaporan('infaq')">💳 Status Infaq</button>
+        <button class="btn btn-outline" onclick="gantiTabLaporan('penghubung')">💬 Buku Penghubung</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+      </div>
+    </div>
+
+    <!-- KARTU IDENTITAS & FOTO PRIBADI SANTRI (TAMPIL DI SEMUA TAB SANTRI) -->
+    <div class="santri-hero-card no-print">
+      <img id="santriHeroFoto" class="santri-foto-avatar" src="" alt="Foto Santri" />
+      <div>
+        <div style="font-size:0.75rem;font-weight:700;color:#047857;text-transform:uppercase;">Kartu Akademik Santri</div>
+        <h3 id="santriHeroNama" style="margin:2px 0;font-size:1.1rem;color:#0f172a;">-</h3>
+        <div id="santriHeroDetail" style="font-size:0.82rem;color:#475569;">NIS: - • Kelas: -</div>
+        <div style="font-size:0.72rem;color:#64748b;margin-top:3px;">🔒 Foto profil dikelola resmi oleh Ustadz/Guru Pembimbing</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: RAPOR TAHFIDZ LENGKAP -->
+    <div id="tab-rapor" class="tab-konten">
+      <div id="areaCetakRapor" class="rapor-box">
+        <div class="rapor-kop">
+          <img id="kopLogoYayasan" class="logo-yayasan" src="" alt="Logo Yayasan" />
+          <div>
+            <div style="font-size:0.8rem;font-weight:700;color:#475569;">YAYASAN QOIMAN QURROUL QURAN</div>
+            <h3>Laporan Hasil Capaian Tahfidzul Qur'an</h3>
+            <p>SDIT Kampoeng Tahfidz Cilik • NPSN 76712737</p>
+            <p>Jl. Cinere Raya Gg. Musholla RT. 04/01 No. 23, Cinere, Kota Depok, Jawa Barat 16514</p>
+          </div>
+        </div>
+
+        <div class="rapor-identitas-wrap">
+          <table class="rapor-identitas">
+            <tr>
+              <td style="width:22%;"><strong>Nama Santri</strong></td>
+              <td style="width:30%;">: <span id="raporNama">-</span></td>
+              <td style="width:22%;"><strong>Semester</strong></td>
+              <td style="width:26%;">: <span id="raporSemester">Ganjil / 2026–2027</span></td>
+            </tr>
+            <tr>
+              <td><strong>Nomor Induk (NIS)</strong></td>
+              <td>: <span id="raporNis">-</span></td>
+              <td><strong>Pembimbing</strong></td>
+              <td>: <span id="raporPembimbing">Ust. Sulhan, S.Pd.I</span></td>
+            </tr>
+            <tr>
+              <td><strong>Kelas / Jenjang</strong></td>
+              <td>: <span id="raporKelas">-</span></td>
+              <td><strong>Orang Tua/Wali</strong></td>
+              <td>: <span id="raporWali">-</span></td>
+            </tr>
+          </table>
+          <img id="raporPasFoto" class="santri-foto-rapor" src="" alt="Pas Foto Santri" />
+        </div>
+
+        <h4 style="margin:12px 0 6px;color:#115e59;">A. Capaian Setoran Hafalan (Tahfidz Al-Qur'an)</h4>
+        <table class="rapor-table">
+          <thead>
+            <tr>
+              <th style="width:5%;">No</th>
+              <th style="width:12%;">Juz</th>
+              <th style="width:25%;">Nama Surat</th>
+              <th style="width:13%;">Ayat</th>
+              <th style="width:10%;">Nilai</th>
+              <th style="width:15%;">Predikat</th>
+              <th style="width:20%;">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="tbodySetoranHafalan"></tbody>
+          <tfoot>
+            <tr style="background:#f8fafc;font-weight:700;">
+              <td colspan="4" style="text-align:right;">Rata-Rata Nilai Tahfidz & Predikat Akhir:</td>
+              <td class="text-center" id="raporRataNilai">-</td>
+              <td class="text-center" id="raporPredikatAkhir">-</td>
+              <td id="raporTotalSurat">-</td>
+            </tr>
+          </tfoot>
+        </table>
+        <h4 style="margin:12px 0 6px;color:#115e59;">B. Penilaian Kualitas Bacaan (Tahsin & Tajwid)</h4>
+        <table class="rapor-table">
+          <thead>
+            <tr>
+              <th style="width:5%;">No</th>
+              <th style="width:35%;">Aspek Penilaian</th>
+              <th style="width:12%;">Nilai</th>
+              <th style="width:18%;">Predikat</th>
+              <th style="width:30%;">Catatan Evaluasi</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyTahsin"></tbody>
+        </table>
+
+        <h4 style="margin:12px 0 6px;color:#115e59;">C. Rekapitulasi Kehadiran & Penilaian Adab Halaqah</h4>
+        <table class="rapor-table">
+          <thead>
+            <tr>
+              <th>Hadir</th>
+              <th>Sakit</th>
+              <th>Izin</th>
+              <th>Alpha</th>
+              <th>Nilai Adab & Sikap</th>
+              <th>Keterangan Sikap</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyKehadiranAdab"></tbody>
+        </table>
+
+        <h4 style="margin:12px 0 6px;color:#115e59;">D. Saran & Motivasi Ustadz/Ustadzah Pembimbing</h4>
+        <div class="saran-box">
+          <p id="raporSaranUstadz" style="margin:0;font-style:italic;color:#1e293b;">-</p>
+        </div>
+
+        <div style="font-size:0.78rem;color:#475569;margin-bottom:10px;">
+          <strong>Keterangan Predikat:</strong> 90–100 = <em>Mumtaz</em> (Istimewa) | 80–89 = <em>Jayyid Jiddan</em> (Sangat Baik) | 70–79 = <em>Jayyid</em> (Baik) | &lt; 70 = <em>Maqbul</em> (Cukup)
+        </div>
+
+        <div class="ttd-grid">
+          <div>
+            Mengetahui,<br>Orang Tua / Wali Santri
+            <div class="ttd-space"></div>
+            (<strong id="ttdNamaWali">.........................</strong>)
+          </div>
+          <div>
+            Depok, <span id="raporTanggalCetak">30 Desember 2026</span><br>Ustadz/Ustadzah Pembimbing
+            <div class="ttd-space"></div>
+            (<strong id="ttdNamaPembimbing">Ust. Sulhan, S.Pd.I</strong>)
+          </div>
+          <div>
+            Mengetahui,<br>Kepala SDIT / Pimpinan Yayasan
+            <div class="ttd-space"></div>
+            (<strong>Pimpinan Yayasan Qoiman Qurroul Quran</strong>)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-absensi" class="tab-konten" style="display:none;">
+      <h3 style="color:var(--primary-dark);">✅ Jurnal Absensi & Ibadah Harian</h3>
+      <div id="listRiwayatAbsensi"></div>
+    </div>
+
+    <div id="tab-infaq" class="tab-konten" style="display:none;">
+      <h3 style="color:var(--primary-dark);">💳 Status Administrasi Infaq / SPP Bulanan</h3>
+      <div id="listRiwayatInfaq"></div>
+    </div>
+
+    <div id="tab-penghubung" class="tab-konten" style="display:none;">
+      <h3 style="color:var(--primary-dark);">💬 Buku Penghubung & Catatan Ustadz</h3>
+      <div id="listRiwayatPenghubung"></div>
+    </div>
+  </div>
+
+  <div id="ppdb" class="section">
+    <button class="btn back-btn" onclick="bukaHalaman('beranda')">← Beranda</button>
+    <h2 class="sec-title">📝 Formulir Pendaftaran Online (PPDB)</h2>
+    <div class="grid-2">
+      <div class="form-group"><label>Nama Lengkap Calon Santri</label><input type="text" id="ppdbNama" placeholder="Nama lengkap anak"></div>
+      <div class="form-group"><label>Usia Anak (Tahun)</label><input type="number" id="ppdbUsia" placeholder="Contoh: 7"></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Pilihan Jenjang / Program</label>
+        <select id="ppdbJenjang">
+          <option value="SDIT Kampoeng Tahfidz Cilik (NPSN 76712737)">SDIT Kampoeng Tahfidz Cilik (NPSN 76712737)</option>
+          <option value="Kelas Pra-Tahfidz (PAUD/TK)">Kelas Pra-Tahfidz (PAUD/TK)</option>
+          <option value="Kelas Tahfidz Anak Reguler">Kelas Tahfidz Anak Reguler</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Nama Orang Tua / Wali</label><input type="text" id="ppdbWali" placeholder="Nama orang tua"></div>
+    </div>
+    <button class="btn btn-primary" onclick="kirimPPDB()">Kirim Pendaftaran ke WhatsApp (0852-9100-4874) →</button>
+  </div>
+
+  <div id="prestasi" class="section">
+    <button class="btn back-btn" onclick="bukaHalaman('beranda')">← Beranda</button>
+    <h2 class="sec-title">🏆 Capaian & Kegiatan Pesantren</h2>
+    <div style="margin-bottom:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+      <strong>Wisuda & Tasmi' Akbar Juz 30</strong>
+      <p style="margin:4px 0 0;font-size:0.88rem;">Alhamdulillah 35 santri cilik berhasil menuntaskan ujian tasmi' hafalan Juz 30 sekali duduk dengan predikat Mumtaz dan Jayyid Jiddan.</p>
+    </div>
+    <div style="margin-bottom:12px;padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+      <strong>Juara MHQ Tingkat Kecamatan Cinere</strong>
+      <p style="margin:4px 0 0;font-size:0.88rem;">Perwakilan santri SDIT Kampoeng Tahfidz Cilik meraih Juara 1 Musabaqah Hifdzil Qur'an kategori anak usia dini.</p>
+    </div>
+    <div style="padding:12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+      <strong>Pengembangan Ruang Halaqah & Perpustakaan Islami</strong>
+      <p style="margin:4px 0 0;font-size:0.88rem;">Penambahan fasilitas pojok baca kisah Nabi dan ruang belajar ber-AC yang nyaman untuk menunjang konsentrasi hafalan santri.</p>
+    </div>
+  </div>
+
+  <div id="program" class="section">
+    <button class="btn back-btn" onclick="bukaHalaman('beranda')">← Beranda</button>
+    <h2 class="sec-title">📅 Program Pendidikan & Jadwal Survei</h2>
+    <ul style="font-size:0.9rem;padding-left:18px;">
+      <li style="margin-bottom:8px;"><strong>1. SDIT Kampoeng Tahfidz Cilik (NPSN 76712737):</strong> Pendidikan dasar terpadu di bawah Yayasan Qoiman Qurroul Quran yang memadukan kurikulum nasional dengan tahfidzul Qur'an.</li>
+      <li style="margin-bottom:8px;"><strong>2. Kelas Tahsin & Tahfidz Anak:</strong> Bimbingan makhraj, hukum tajwid, dan setoran hafalan harian dengan metode ramah anak.</li>
+      <li style="margin-bottom:8px;"><strong>3. Pembiasaan Adab & Ibadah Harian:</strong> Hafalan doa sehari-hari, hadits pilihan, serta pembiasaan shalat berjamaah.</li>
+    </ul>
+    <div style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:8px;font-size:0.88rem;">
+      <strong>Jam Survei Lokasi:</strong><br>
+      Senin – Jumat: 08.00 – 17.00 WIB | Sabtu: 09.00 – 15.00 WIB | Minggu: Libur (Dengan Janji Temu)
+    </div>
+  </div>
+
+  <div id="profil" class="section">
+    <button class="btn back-btn" onclick="bukaHalaman('beranda')">← Beranda</button>
+    <h2 class="sec-title">🕌 Profil & Lokasi Cinere</h2>
+    <p style="font-size:0.9rem;"><strong>Naungan Lembaga:</strong> Yayasan Qoiman Qurroul Quran (Unit SDIT Kampoeng Tahfidz Cilik / NPSN 76712737)</p>
+    <p style="font-size:0.9rem;"><strong>Alamat Lengkap:</strong> Jl. Cinere Raya Gg. Musholla RT. 04/01 No. 23, Kelurahan Cinere, Kecamatan Cinere, Kota Depok, Jawa Barat 16514</p>
+    <p style="font-size:0.9rem;"><strong>Kontak Pengurus & Pendaftaran:</strong><br>
+      WA Utama: 0852-9100-4874 | Pendaftaran: 0851-4712-5581 | Bu Dwy: 0821-2293-3503 | Ust. Sulhan: 0857-1046-5244
+    </p>
+  </div>
+  <!-- PANEL ADMIN USTADZ -->
+  <div id="adminPanel" class="section">
+    <button class="btn back-btn" onclick="bukaHalaman('beranda')">← Beranda</button>
+    <h2 class="sec-title">⚙️ Panel Admin Ustadz</h2>
+
+    <!-- Form Login Admin -->
+    <div id="adminLoginBox" style="max-width:400px;">
+      <div class="form-group">
+        <label>ID Admin Ustadz</label>
+        <input type="text" id="adminUser" placeholder="admin" />
+      </div>
+      <div class="form-group">
+        <label>Password Admin</label>
+        <input type="password" id="adminPass" placeholder="admin123" />
+      </div>
+      <button class="btn btn-primary" onclick="prosesLoginAdmin()">Masuk Panel Admin →</button>
+    </div>
+
+    <!-- Konten Admin Setelah Login -->
+    <div id="adminKontenBox" style="display:none;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <button class="btn btn-primary" onclick="tampilSubAdmin('subAkun')">1. Manajemen Akun NIS</button>
+        <button class="btn btn-accent" onclick="tampilSubAdmin('subInputRapor')">2. Input Rapor & Saran Ustadz</button>
+        <button class="btn btn-outline" onclick="tampilSubAdmin('subInputHarian')">3. Input Absensi / Infaq / Penghubung</button>
+<button class="btn btn-outline" onclick="tampilSubAdmin('subUploadFoto'); previewFotoSantriAdmin();">4. Upload Foto &amp; Logo</button>
+
+      </div>
+
+      <!-- SUB-MENU 1: MANAJEMEN AKUN NIS -->
+      <div id="subAkun" class="sub-admin">
+        <h4>Tambah Akun NIS Santri Baru</h4>
+        <div class="grid-2">
+          <div class="form-group"><label>Nomor Induk Santri (NIS)</label><input type="text" id="newNis" placeholder="Contoh: 2026003"></div>
+          <div class="form-group"><label>Password Login Orang Tua</label><input type="text" id="newPass" placeholder="Contoh: 123456"></div>
+          <div class="form-group"><label>Nama Lengkap Santri</label><input type="text" id="newNama" placeholder="Nama lengkap santri"></div>
+          <div class="form-group">
+            <label>Kelas / Jenjang</label>
+            <select id="newKelas">
+              <option>Pra-Tahfidz (PAUD/TK)</option>
+              <option>SDIT Kelas 1</option>
+              <option>SDIT Kelas 2</option>
+              <option>SDIT Kelas 3</option>
+              <option>SDIT Kelas 4 - 6</option>
+              <option>Halaqah Tahfidz Sore</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Nama Orang Tua / Wali</label><input type="text" id="newWali" placeholder="Nama wali santri"></div>
+          <div class="form-group"><label>Ustadz Pembimbing Halaqah</label><input type="text" id="newPembimbing" value="Ust. Sulhan, S.Pd.I"></div>
+        </div>
+        <button class="btn btn-primary" onclick="tambahAkunSantri()">+ Buat Akun NIS Santri</button>
+
+        <h4 style="margin-top:20px;">Daftar Akun NIS Terdaftar (<span id="jumlahAkunNis">0</span>)</h4>
+        <div id="daftarAkunAdmin" style="font-size:0.85rem;"></div>
+      </div>
+
+      <!-- SUB-MENU 2: INPUT RAPOR TAHFIDZ LENGKAP & SARAN USTADZ -->
+      <div id="subInputRapor" class="sub-admin" style="display:none;">
+        <div class="form-group">
+          <label>Pilih Santri (NIS) yang Akan Diisi Rapornya</label>
+          <select id="pilihSantriRapor" onchange="muatFormRaporAdmin()"></select>
+        </div>
+
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:14px;">
+          <h4 style="margin-top:0;color:var(--primary-dark);">A. Tambah Setoran Hafalan ke Tabel Rapor</h4>
+          <div class="grid-2">
+            <div class="form-group"><label>Juz</label><input type="text" id="inpJuz" value="Juz 30"></div>
+            <div class="form-group"><label>Nama Surat</label><input type="text" id="inpSurat" placeholder="Contoh: Al-Infithar"></div>
+            <div class="form-group"><label>Ayat</label><input type="text" id="inpAyat" placeholder="Contoh: 1 - 19"></div>
+            <div class="form-group"><label>Nilai Angka (0-100)</label><input type="number" id="inpNilaiSurat" placeholder="Contoh: 92"></div>
+            <div class="form-group"><label>Keterangan Kelancaran</label><input type="text" id="inpKetSurat" placeholder="Contoh: Lancar, tajwid baik"></div>
+          </div>
+          <button class="btn btn-primary" onclick="tambahSetoranRapor()">+ Tambah Baris Hafalan</button>
+          <div id="previewSetoranAdmin" style="margin-top:10px;font-size:0.84rem;"></div>
+        </div>
+
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:14px;">
+          <h4 style="margin-top:0;color:var(--primary-dark);">B. Penilaian Kualitas Bacaan (Tahsin & Tajwid)</h4>
+          <div class="grid-2">
+            <div class="form-group"><label>Nilai Makharijul Huruf</label><input type="number" id="inpMakhraj" value="90"></div>
+            <div class="form-group"><label>Nilai Shifatul Huruf</label><input type="number" id="inpShifat" value="88"></div>
+            <div class="form-group"><label>Nilai Ahkamul Tajwid</label><input type="number" id="inpTajwid" value="89"></div>
+            <div class="form-group"><label>Nilai Fashahah & Kelancaran</label><input type="number" id="inpFashahah" value="91"></div>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:14px;">
+          <h4 style="margin-top:0;color:var(--primary-dark);">C. Rekap Kehadiran, Adab & Saran Ustadz Pembimbing</h4>
+          <div class="grid-2">
+            <div class="form-group"><label>Jumlah Hadir (Hari)</label><input type="number" id="inpHadir" value="46"></div>
+            <div class="form-group"><label>Sakit / Izin / Alpha (Contoh: 1 / 1 / 0)</label><input type="text" id="inpSia" value="1 / 1 / 0"></div>
+            <div class="form-group"><label>Predikat Adab & Sikap</label><input type="text" id="inpAdab" value="Sangat Baik (A)"></div>
+            <div class="form-group"><label>Semester / Tahun Ajaran</label><input type="text" id="inpSemester" value="Ganjil / 2026–2027"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Template Cepat Saran Ustadz (Opsional)</label>
+            <select id="templateSaran" onchange="pakaiTemplateSaran()">
+              <option value="">-- Pilih Template Otomatis atau Tulis Manual di Bawah --</option>
+              <option value="mumtaz">Opsi A: Berprestasi (Predikat Mumtaz)</option>
+              <option value="jayyid">Opsi B: Berkembang Baik (Predikat Jayyid Jiddan)</option>
+              <option value="motivasi">Opsi C: Butuh Motivasi & Pendampingan Rutin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Teks Saran & Catatan Ustadz Pembimbing</label>
+            <textarea id="inpSaranUstadz" rows="4" placeholder="Tuliskan pesan motivasi, evaluasi tajwid, dan arahan muraja'ah di rumah..."></textarea>
+          </div>
+          <button class="btn btn-accent" onclick="simpanRaporLengkap()">💾 Simpan Perubahan Rapor ke Akun Santri</button>
+        </div>
+      </div>
+
+          <!-- SUB-MENU 3: INPUT ABSENSI, INFAQ & BUKU PENGHUBUNG -->
+      <div id="subInputHarian" class="sub-admin" style="display:none;">
+        <div class="form-group"><label>Pilih Santri (NIS)</label><select id="pilihSantriHarian"></select></div>
+        <div class="form-group">
+          <label>Kategori Laporan</label>
+          <select id="katHarian">
+            <option value="absensi">Absensi &amp; Jurnal Adab Harian</option>
+            <option value="infaq">Status Pembayaran Infaq / SPP</option>
+            <option value="penghubung">Catatan Buku Penghubung</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Judul / Ringkasan</label><input type="text" id="judulHarian" placeholder="Contoh: Infaq Bulan Desember 2026"></div>
+        <div class="form-group"><label>Detail Keterangan</label><textarea id="detailHarian" rows="3" placeholder="Contoh: Alhamdulillah Lunas (Rp 250.000)"></textarea></div>
+        <button class="btn btn-primary" onclick="simpanCatatanHarian()">+ Simpan ke Akun Wali Santri</button>
+      </div>
+
+      <!-- SUB-MENU 4: UPLOAD FOTO SANTRI & LOGO YAYASAN (KHUSUS GURU) -->
+      <div id="subUploadFoto" class="sub-admin" style="display:none;">
+        <h4 style="margin-top:0;color:var(--primary-dark);">📸 Pengaturan Foto Santri &amp; Logo Yayasan</h4>
+        <p style="font-size:0.84rem;color:var(--muted);">Hanya guru/admin yang dapat mengunggah atau mengganti foto pribadi santri dan logo resmi kop rapor.</p>
+
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:14px;">
+          <h5 style="margin:0 0 8px;color:#065f46;">1. Unggah Foto Pribadi Santri</h5>
+          <div class="form-group">
+            <label>Pilih Santri (NIS)</label>
+            <select id="pilihSantriFoto" onchange="previewFotoSantriAdmin()"></select>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+            <img id="adminPreviewFotoSantri" class="santri-foto-avatar" src="" alt="Preview Foto" />
+            <div class="form-group" style="margin:0;flex:1;">
+              <label>Pilih File Foto (JPG/PNG)</label>
+              <input type="file" id="inputFileFotoSantri" accept="image/*" onchange="prosesUploadFotoSantri(event)" />
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#f8fafc;padding:14px;border-radius:8px;border:1px solid #cbd5e1;">
+          <h5 style="margin:0 0 8px;color:#065f46;">2. Unggah Logo Resmi Yayasan (Untuk Kop Rapor)</h5>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img id="adminPreviewLogoYayasan" style="width:64px;height:64px;object-fit:contain;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:4px;" src="" alt="Logo" />
+            <div class="form-group" style="margin:0;flex:1;">
+              <label>Pilih File Logo Yayasan (PNG/JPG)</label>
+              <input type="file" id="inputFileLogoYayasan" accept="image/*" onchange="prosesUploadLogoYayasan(event)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="no-print">
+  Aplikasi ini dikembangkan oleh <strong>AmandaStudio Bekasi</strong> • Yayasan Qoiman Qurroul Quran
+</footer>
+<script>
+  const STORAGE_KEY = 'ktc_portal_data_v2';
+
+  // Data Awal (Demo Lengkap dengan Rapor Tahfidz & Saran Ustadz)
+  const defaultData = {
+    santri: {
+      "2026001": {
+        nis: "2026001",
+        pass: "123456",
+        nama: "Muhammad Fatih Al-Ghifari",
+        kelas: "SDIT Kelas 1",
+        wali: "Bapak Ahmad Fauzi",
+        pembimbing: "Ust. Sulhan, S.Pd.I",
+        semester: "Ganjil / 2026–2027",
+        hafalan: [
+          { juz: "Juz 30", surat: "An-Naba'", ayat: "1 – 40", nilai: 95, ket: "Lancar, tajwid sangat baik" },
+          { juz: "Juz 30", surat: "An-Nazi'at", ayat: "1 – 46", nilai: 90, ket: "Lancar, mad thabi'i terjaga" },
+          { juz: "Juz 30", surat: "'Abasa", ayat: "1 – 42", nilai: 86, ket: "Perlu muraja'ah ayat 25–32" },
+          { juz: "Juz 30", surat: "At-Takwir", ayat: "1 – 29", nilai: 88, ket: "Lancar" }
+        ],
+        tahsin: { makhraj: 90, shifat: 85, tajwid: 88, fashahah: 92 },
+        kehadiran: { hadir: 46, sia: "1 / 1 / 0", adab: "Sangat Baik (A)", ketSikap: "Tertib membawa mushaf, menjaga wudhu, dan menyimak teman saat setoran." },
+        saran: "Alhamdulillah, ananda Fatih menunjukkan semangat dan konsistensi yang luar biasa dalam menghafal serta menjaga muraja'ah harian. Makhraj dan hukum tajwid sudah sangat baik. Terus pertahankan kedisiplinan muraja'ah bersama ayah dan bunda di rumah agar hafalan semakin mutqin (kuat). Barakallahu fiikum.",
+        absensi: [{ judul: "Rekap Kehadiran Semester Ganjil", detail: "Hadir 46 hari, Izin 1 hari, Sakit 1 hari. Shalat Dhuha & Dzuhur berjamaah tertib." }],
+        infaq: [{ judul: "Infaq Pendidikan Desember 2026", detail: "LUNAS — Diterima oleh Bendahara Yayasan." }],
+        penghubung: [{ judul: "Persiapan Tasmi' Juz 30", detail: "Mohon ayah/bunda menyimak surat An-Naba' sampai At-Takwir menjelang ujian tasmi' bulan depan." }]
+      },
+      "2026002": {
+        nis: "2026002",
+        pass: "123456",
+        nama: "Aisyah Humaira Putri",
+        kelas: "Pra-Tahfidz (PAUD/TK)",
+        wali: "Ibu Siti Maryam",
+        pembimbing: "Ustadzah Dwy",
+        semester: "Ganjil / 2026–2027",
+        hafalan: [
+          { juz: "Juz 30", surat: "Al-Fatihah & An-Nas", ayat: "Lengkap", nilai: 94, ket: "Sangat lancar & percaya diri" },
+          { juz: "Juz 30", surat: "Al-Falaq & Al-Ikhlas", ayat: "Lengkap", nilai: 92, ket: "Lancar, makhraj jelas" },
+          { juz: "Juz 30", surat: "Al-Lahab – Al-Fil", ayat: "Lengkap", nilai: 89, ket: "Baik, terus diulang di rumah" }
+        ],
+        tahsin: { makhraj: 91, shifat: 88, tajwid: 87, fashahah: 90 },
+        kehadiran: { hadir: 47, sia: "1 / 0 / 0", adab: "Sangat Baik (A)", ketSikap: "Ceria, santun kepada ustadzah dan teman, hafal doa sebelum/sesudah belajar." },
+        saran: "Perkembangan hafalan ananda Aisyah semester ini sangat membanggakan. Ananda cepat dalam menirukan bacaan talaqqi. Mohon pendampingan orang tua untuk memutarkan murottal Juz 30 dan mengulang surat-surat pendek menjelang tidur. Tetap semangat menjadi penjaga Al-Qur'an!",
+        absensi: [{ judul: "Jurnal Adab & Ibadah Harian", detail: "Aktif mengikuti praktik wudhu dan hafalan doa sehari-hari." }],
+        infaq: [{ judul: "Infaq Pendidikan Desember 2026", detail: "LUNAS." }],
+        penghubung: [{ judul: "Apresiasi Setoran Harian", detail: "Alhamdulillah ananda Aisyah mendapat bintang prestasi pekan ini." }]
+      }
+    }
+  };
+
+  let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+  let currentSantriNis = null;
+
+  function simpanData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }
+
+  function hitungPredikat(nilai) {
+    nilai = Number(nilai);
+    if (nilai >= 90) return "Mumtaz";
+    if (nilai >= 80) return "Jayyid Jiddan";
+    if (nilai >= 70) return "Jayyid";
+    return "Maqbul";
+  }
+
+  function bukaHalaman(id) {
+    document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'adminPanel') renderDaftarAkunAdmin();
+    window.scrollTo(0, 0);
+  }
+
+  function aksesMenuSantri(tab) {
+    if (!currentSantriNis) {
+      alert("Silakan login menggunakan Nomor Induk Santri (NIS) terlebih dahulu.");
+      bukaHalaman('loginWali');
+      return;
+    }
+    bukaHalaman('laporanSantri');
+    gantiTabLaporan(tab);
+  }
+
+  function gantiTabLaporan(tab) {
+    document.querySelectorAll('.tab-konten').forEach(el => el.style.display = 'none');
+    document.getElementById('tab-' + tab).style.display = 'block';
+    renderLaporanSantri();
+  }
+
+  function prosesLoginWali() {
+    const nis = document.getElementById('loginNis').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+    const s = appData.santri[nis];
+    if (s && s.pass === pass) {
+      currentSantriNis = nis;
+      updateStatusLoginUI();
+      bukaHalaman('laporanSantri');
+      gantiTabLaporan('rapor');
+    } else {
+      alert("NIS atau Password salah! Silakan cek kembali atau gunakan akun demo.");
+    }
+  }
+
+  function updateStatusLoginUI() {
+    const statusText = document.getElementById('statusModeText');
+    const btnLogin = document.getElementById('btnHeaderLogin');
+    const btnLogout = document.getElementById('btnLogout');
+    if (currentSantriNis) {
+      const s = appData.santri[currentSantriNis];
+      statusText.innerHTML = `<strong>Mode Wali Santri:</strong> ${s.nama} (NIS: ${s.nis})`;
+      btnLogin.style.display = 'none';
+      btnLogout.style.display = 'inline-flex';
+      ['rapor', 'absensi', 'infaq', 'penghubung'].forEach(k => {
+        document.getElementById('lock-' + k).innerText = '🔓 Terbuka';
+        document.getElementById('lock-' + k).style.background = '#dcfce7';
+        document.getElementById('lock-' + k).style.color = '#166534';
+      });
+    } else {
+      statusText.innerHTML = `<strong>Mode Pengunjung Umum:</strong> Login NIS untuk melihat Rapor Tahfidz pribadi santri.`;
+      btnLogin.style.display = 'inline-flex';
+      btnLogout.style.display = 'none';
+      ['rapor', 'absensi', 'infaq', 'penghubung'].forEach(k => {
+        document.getElementById('lock-' + k).innerText = '🔒 Login NIS';
+        document.getElementById('lock-' + k).style.background = '#fef3c7';
+        document.getElementById('lock-' + k).style.color = '#92400e';
+      });
+    }
+  }
+
+  function logoutAkun() {
+    currentSantriNis = null;
+    updateStatusLoginUI();
+    bukaHalaman('beranda');
+  }
+
+  function toggleResetForm() {
+    const f = document.getElementById('formResetPass');
+    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function prosesResetPassword() {
+    const nis = document.getElementById('resetNis').value.trim();
+    const nama = document.getElementById('resetNama').value.trim().toLowerCase();
+    const passBaru = document.getElementById('resetPassBaru').value.trim();
+    const s = appData.santri[nis];
+    if (s && s.nama.toLowerCase() === nama && passBaru.length >= 4) {
+      s.pass = passBaru;
+      simpanData();
+      alert("Password berhasil diperbarui! Silakan login dengan password baru.");
+      toggleResetForm();
+    } else {
+      alert("Verifikasi gagal! Pastikan NIS dan Nama Lengkap Santri sesuai data.");
+    }
+  }
+  function renderLaporanSantri() {
+    if (!currentSantriNis) return;
+    const s = appData.santri[currentSantriNis];
+
+    // Isi Biodata Rapor
+    document.getElementById('raporNama').innerText = s.nama;
+    document.getElementById('raporNis').innerText = s.nis;
+    document.getElementById('raporKelas').innerText = s.kelas;
+    document.getElementById('raporSemester').innerText = s.semester || "Ganjil / 2026–2027";
+    document.getElementById('raporPembimbing').innerText = s.pembimbing || "Ust. Sulhan, S.Pd.I";
+    document.getElementById('raporWali').innerText = s.wali;
+    document.getElementById('ttdNamaWali').innerText = s.wali;
+    document.getElementById('ttdNamaPembimbing').innerText = s.pembimbing || "Ust. Sulhan, S.Pd.I";
+
+    // Isi Tabel Setoran Hafalan
+    const tbodyHafalan = document.getElementById('tbodySetoranHafalan');
+    tbodyHafalan.innerHTML = '';
+    let totalNilai = 0;
+    s.hafalan.forEach((h, idx) => {
+      totalNilai += Number(h.nilai);
+      tbodyHafalan.innerHTML += `
+        <tr>
+          <td class="text-center">${idx + 1}</td>
+          <td class="text-center">${h.juz}</td>
+          <td><strong>${h.surat}</strong></td>
+          <td class="text-center">${h.ayat}</td>
+          <td class="text-center"><strong>${h.nilai}</strong></td>
+          <td class="text-center">${hitungPredikat(h.nilai)}</td>
+          <td>${h.ket}</td>
+        </tr>`;
+    });
+    const rata = s.hafalan.length ? (totalNilai / s.hafalan.length).toFixed(2) : 0;
+    document.getElementById('raporRataNilai').innerText = rata;
+    document.getElementById('raporPredikatAkhir').innerText = s.hafalan.length ? hitungPredikat(rata) : "-";
+    document.getElementById('raporTotalSurat').innerText = `Total: ${s.hafalan.length} Surat`;
+
+    // Isi Tabel Tahsin & Tajwid
+    const t = s.tahsin || { makhraj: 85, shifat: 85, tajwid: 85, fashahah: 85 };
+    const aspekTahsin = [
+      { nama: "Makharijul Huruf (Tempat keluar huruf)", nilai: t.makhraj, ket: "Pengucapan huruf hijaiyah jelas" },
+      { nama: "Shifatul Huruf (Sifat-sifat huruf)", nilai: t.shifat, ket: "Konsisten pada huruf tebal/tipis" },
+      { nama: "Ahkamul Tajwid (Hukum bacaan & mad)", nilai: t.tajwid, ket: "Pemahaman ghunnah & panjang-pendek" },
+      { nama: "Fashahah & Kelancaran (Tempo tartil)", nilai: t.fashahah, ket: "Tempo bacaan stabil & tidak tergesa" }
+    ];
+    const tbodyTahsin = document.getElementById('tbodyTahsin');
+    tbodyTahsin.innerHTML = '';
+    aspekTahsin.forEach((a, i) => {
+      tbodyTahsin.innerHTML += `
+        <tr>
+          <td class="text-center">${i + 1}</td>
+          <td>${a.nama}</td>
+          <td class="text-center"><strong>${a.nilai}</strong></td>
+          <td class="text-center">${hitungPredikat(a.nilai)}</td>
+          <td>${a.ket}</td>
+        </tr>`;
+    });
+
+    // Isi Kehadiran & Adab
+    const k = s.kehadiran || { hadir: 45, sia: "0 / 0 / 0", adab: "Sangat Baik (A)", ketSikap: "Tertib mengikuti halaqah." };
+    const siaParts = k.sia.split('/');
+    document.getElementById('tbodyKehadiranAdab').innerHTML = `
+      <tr>
+        <td class="text-center"><strong>${k.hadir} Hari</strong></td>
+        <td class="text-center">${(siaParts[0] || 0).trim()}</td>
+        <td class="text-center">${(siaParts[1] || 0).trim()}</td>
+        <td class="text-center">${(siaParts[2] || 0).trim()}</td>
+        <td class="text-center"><strong>${k.adab}</strong></td>
+        <td>${k.ketSikap}</td>
+      </tr>`;
+
+    // Isi Saran Ustadz
+    document.getElementById('raporSaranUstadz').innerText = `"${s.saran || 'Terus semangat dalam menghafal dan murajaah Al-Quran di rumah bersama ayah dan bunda.'}"`;
+
+    // Render Tab Lainnya
+    renderListKategori('listRiwayatAbsensi', s.absensi);
+    renderListKategori('listRiwayatInfaq', s.infaq);
+    renderListKategori('listRiwayatPenghubung', s.penghubung);
+  }
+
+  function renderListKategori(elId, arr) {
+    const el = document.getElementById(elId);
+    if (!arr || !arr.length) {
+      el.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Belum ada catatan pada kategori ini.</p>';
+      return;
+    }
+    el.innerHTML = arr.map(item => `
+      <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin-bottom:10px;">
+        <strong>${item.judul}</strong>
+        <p style="margin:4px 0 0;font-size:0.88rem;">${item.detail}</p>
+      </div>`).join('');
+  }
+  // FUNGSI ADMIN USTADZ
+  function prosesLoginAdmin() {
+    const u = document.getElementById('adminUser').value.trim();
+    const p = document.getElementById('adminPass').value.trim();
+    if (u === 'admin' && p === 'admin123') {
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminKontenBox').style.display = 'block';
+      renderDaftarAkunAdmin();
+    } else {
+      alert("ID atau Password Admin salah!");
+    }
+  }
+
+  function tampilSubAdmin(subId) {
+    document.querySelectorAll('.sub-admin').forEach(el => el.style.display = 'none');
+    document.getElementById(subId).style.display = 'block';
+    if (subId === 'subInputRapor') muatFormRaporAdmin();
+  }
+
+  function renderDaftarAkunAdmin() {
+    const keys = Object.keys(appData.santri);
+    document.getElementById('jumlahAkunNis').innerText = keys.length;
+    const listEl = document.getElementById('daftarAkunAdmin');
+    const selRapor = document.getElementById('pilihSantriRapor');
+    const selHarian = document.getElementById('pilihSantriHarian');
+    listEl.innerHTML = '';
+    selRapor.innerHTML = '';
+    selHarian.innerHTML = '';
+
+    keys.forEach(nis => {
+      const s = appData.santri[nis];
+      listEl.innerHTML += `<div style="padding:8px;border-bottom:1px solid #e2e8f0;"><strong>${s.nis}</strong> — ${s.nama} (${s.kelas}) | Wali: ${s.wali}</div>`;
+      const opt = `<option value="${s.nis}">${s.nis} - ${s.nama}</option>`;
+      selRapor.innerHTML += opt;
+      selHarian.innerHTML += opt;
+    });
+  }
+
+  function tambahAkunSantri() {
+    const nis = document.getElementById('newNis').value.trim();
+    const pass = document.getElementById('newPass').value.trim();
+    const nama = document.getElementById('newNama').value.trim();
+    const kelas = document.getElementById('newKelas').value;
+    const wali = document.getElementById('newWali').value.trim();
+    const pembimbing = document.getElementById('newPembimbing').value.trim();
+
+    if (!nis || !pass || !nama) return alert("NIS, Password, dan Nama Santri wajib diisi!");
+    appData.santri[nis] = {
+      nis, pass, nama, kelas, wali, pembimbing,
+      semester: "Ganjil / 2026–2027",
+      hafalan: [],
+      tahsin: { makhraj: 88, shifat: 86, tajwid: 87, fashahah: 89 },
+      kehadiran: { hadir: 45, sia: "0 / 0 / 0", adab: "Sangat Baik (A)", ketSikap: "Mengikuti kegiatan halaqah dengan baik." },
+      saran: "Terus semangat menghafal dan mengulang bacaan Al-Qur'an bersama orang tua di rumah.",
+      absensi: [], infaq: [], penghubung: []
+    };
+    simpanData();
+    renderDaftarAkunAdmin();
+    alert("Akun NIS Santri berhasil dibuat!");
+  }
+
+  function muatFormRaporAdmin() {
+    const nis = document.getElementById('pilihSantriRapor').value;
+    const s = appData.santri[nis];
+    if (!s) return;
+
+    document.getElementById('inpMakhraj').value = s.tahsin.makhraj;
+    document.getElementById('inpShifat').value = s.tahsin.shifat;
+    document.getElementById('inpTajwid').value = s.tahsin.tajwid;
+    document.getElementById('inpFashahah').value = s.tahsin.fashahah;
+    document.getElementById('inpHadir').value = s.kehadiran.hadir;
+    document.getElementById('inpSia').value = s.kehadiran.sia;
+    document.getElementById('inpAdab').value = s.kehadiran.adab;
+    document.getElementById('inpSemester').value = s.semester;
+    document.getElementById('inpSaranUstadz').value = s.saran;
+
+    const prev = document.getElementById('previewSetoranAdmin');
+    prev.innerHTML = '<strong>Daftar Surat di Rapor Saat Ini:</strong><br>' +
+      s.hafalan.map((h, idx) => `${idx + 1}. ${h.juz} - ${h.surat} (${h.ayat}) | Nilai: ${h.nilai} <a href="javascript:void(0)" onclick="hapusSetoran(${idx})" style="color:red;">[Hapus]</a>`).join('<br>');
+  }
+
+  function tambahSetoranRapor() {
+    const nis = document.getElementById('pilihSantriRapor').value;
+    const juz = document.getElementById('inpJuz').value.trim();
+    const surat = document.getElementById('inpSurat').value.trim();
+    const ayat = document.getElementById('inpAyat').value.trim();
+    const nilai = Number(document.getElementById('inpNilaiSurat').value);
+    const ket = document.getElementById('inpKetSurat').value.trim();
+
+    if (!surat || !nilai) return alert("Nama surat dan nilai wajib diisi!");
+    appData.santri[nis].hafalan.push({ juz, surat, ayat, nilai, ket });
+    simpanData();
+    muatFormRaporAdmin();
+    document.getElementById('inpSurat').value = '';
+    document.getElementById('inpAyat').value = '';
+    document.getElementById('inpNilaiSurat').value = '';
+  }
+
+  function hapusSetoran(idx) {
+    const nis = document.getElementById('pilihSantriRapor').value;
+    appData.santri[nis].hafalan.splice(idx, 1);
+    simpanData();
+    muatFormRaporAdmin();
+  }
+
+  function pakaiTemplateSaran() {
+    const jenis = document.getElementById('templateSaran').value;
+    const box = document.getElementById('inpSaranUstadz');
+    if (jenis === 'mumtaz') {
+      box.value = "Alhamdulillah, ananda menunjukkan semangat dan konsistensi yang luar biasa dalam menghafal serta menjaga muraja'ah harian. Makhraj dan hukum tajwid sudah sangat baik. Terus pertahankan kedisiplinan muraja'ah bersama ayah dan bunda di rumah agar hafalan semakin mutqin (kuat). Barakallahu fiikum.";
+    } else if (jenis === 'jayyid') {
+      box.value = "Perkembangan hafalan ananda semester ini sangat membanggakan. Ananda cepat dalam menambah hafalan baru, namun perlu lebih teliti pada panjang-pendek bacaan (mad) dan pengulangan ayat-ayat tengah surat. Mohon pendampingan orang tua untuk menyimak muraja'ah minimal 15 menit setiap ba'da Maghrib.";
+    } else if (jenis === 'motivasi') {
+      box.value = "Ananda memiliki potensi besar dalam menghafal Al-Qur'an, namun perlu meningkatkan fokus dan ketenangan saat berada di halaqah. Mari kita bersama-sama membangun rutinitas mendengar murottal dan mengulang surat-surat pendek di rumah secara bertahap tanpa terburu-buru. Tetap semangat menjadi penjaga Al-Qur'an!";
+    }
+  }
+
+  function simpanRaporLengkap() {
+    const nis = document.getElementById('pilihSantriRapor').value;
+    const s = appData.santri[nis];
+    s.tahsin = {
+      makhraj: Number(document.getElementById('inpMakhraj').value),
+      shifat: Number(document.getElementById('inpShifat').value),
+      tajwid: Number(document.getElementById('inpTajwid').value),
+      fashahah: Number(document.getElementById('inpFashahah').value)
+    };
+    s.kehadiran.hadir = Number(document.getElementById('inpHadir').value);
+    s.kehadiran.sia = document.getElementById('inpSia').value;
+    s.kehadiran.adab = document.getElementById('inpAdab').value;
+    s.semester = document.getElementById('inpSemester').value;
+    s.saran = document.getElementById('inpSaranUstadz').value;
+    simpanData();
+    alert("Rapor Tahfidz & Saran Ustadz berhasil disimpan ke akun wali santri!");
+  }
+
+  function simpanCatatanHarian() {
+    const nis = document.getElementById('pilihSantriHarian').value;
+    const kat = document.getElementById('katHarian').value;
+    const judul = document.getElementById('judulHarian').value.trim();
+    const detail = document.getElementById('detailHarian').value.trim();
+    if (!judul || !detail) return alert("Judul dan detail keterangan wajib diisi!");
+    appData.santri[nis][kat].unshift({ judul, detail });
+    simpanData();
+    alert("Catatan berhasil ditambahkan ke portal wali santri!");
+    document.getElementById('judulHarian').value = '';
+    document.getElementById('detailHarian').value = '';
+  }
+
+  function kirimPPDB() {
+    const nama = document.getElementById('ppdbNama').value.trim();
+    const usia = document.getElementById('ppdbUsia').value.trim();
+    const jenjang = document.getElementById('ppdbJenjang').value;
+    const wali = document.getElementById('ppdbWali').value.trim();
+    if (!nama || !wali) return alert("Mohon lengkapi nama calon santri dan nama orang tua!");
+    const teks = `Assalamu'alaikum Admin Kampoeng Tahfidz Cilik, saya ingin mendaftarkan santri baru:%0A- Nama: ${nama}%0A- Usia: ${usia} Tahun%0A- Jenjang: ${jenjang}%0A- Nama Wali: ${wali}`;
+    window.open(`https://wa.me{teks}`, '_blank');
+  }
+  // Avatar Default Santri & Logo Default Yayasan (SVG Data URL)
+  const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23d1fae5'/><circle cx='50' cy='38' r='18' fill='%23047857'/><path d='M20 88 C20 66, 80 66, 80 88' fill='%23047857'/></svg>";
+  const DEFAULT_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23065f46' stroke='%23f59e0b' stroke-width='5'/><text x='50' y='58' font-size='28' font-family='Arial' font-weight='bold' fill='%23fde68a' text-anchor='middle'>KTC</text></svg>";
+
+  // Fungsi Kompresi Gambar Otomatis agar Ringan di localStorage
+  function kompresGambar(file, maxLebar, callback) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        let w = img.width;
+        let h = img.height;
+        if (w > maxLebar) {
+          h = Math.round((h * maxLebar) / w);
+          w = maxLebar;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        callback(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Upload Foto Pribadi Santri (Khusus Guru/Admin)
+  function prosesUploadFotoSantri(event) {
+    const file = event.target.files[0];
+    const nis = document.getElementById('pilihSantriFoto').value;
+    if (!file || !nis) return;
+
+    kompresGambar(file, 300, function(base64Img) {
+      appData.santri[nis].foto = base64Img;
+      simpanData();
+      document.getElementById('adminPreviewFotoSantri').src = base64Img;
+      alert("Foto pribadi santri berhasil diunggah dan dikunci!");
+    });
+  }
+
+  // Upload Logo Resmi Yayasan (Khusus Guru/Admin)
+  function prosesUploadLogoYayasan(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    kompresGambar(file, 250, function(base64Logo) {
+      appData.logoYayasan = base64Logo;
+      simpanData();
+      document.getElementById('adminPreviewLogoYayasan').src = base64Logo;
+      alert("Logo yayasan untuk kop rapor berhasil diperbarui!");
+    });
+  }
+
+  function previewFotoSantriAdmin() {
+    const nis = document.getElementById('pilihSantriFoto').value;
+    const s = appData.santri[nis];
+    if (!s) return;
+    document.getElementById('adminPreviewFotoSantri').src = s.foto || DEFAULT_AVATAR;
+    document.getElementById('adminPreviewLogoYayasan').src = appData.logoYayasan || DEFAULT_LOGO;
+  }
+
+  // Sinkronisasi Dropdown Pilihan Santri & Tampilan Foto di Halaman Santri
+  const _renderDaftarAkunAdminAsli = renderDaftarAkunAdmin;
+  renderDaftarAkunAdmin = function() {
+    _renderDaftarAkunAdminAsli();
+    const selFoto = document.getElementById('pilihSantriFoto');
+    if (selFoto) {
+      selFoto.innerHTML = '';
+      Object.keys(appData.santri).forEach(nis => {
+        const s = appData.santri[nis];
+        selFoto.innerHTML += `<option value="${s.nis}">${s.nis} - ${s.nama}</option>`;
+      });
+      previewFotoSantriAdmin();
+    }
+  };
+
+  const _renderLaporanSantriAsli = renderLaporanSantri;
+  renderLaporanSantri = function() {
+    _renderLaporanSantriAsli();
+    if (!currentSantriNis) return;
+    const s = appData.santri[currentSantriNis];
+    const fotoSantri = s.foto || DEFAULT_AVATAR;
+    const logoKop = appData.logoYayasan || DEFAULT_LOGO;
+
+    // Pasang Foto & Identitas di Kartu Atas (Tampil di Semua Tab Santri)
+    document.getElementById('santriHeroFoto').src = fotoSantri;
+    document.getElementById('santriHeroNama').innerText = s.nama;
+    document.getElementById('santriHeroDetail').innerText = `NIS: ${s.nis} • ${s.kelas} • Pembimbing: ${s.pembimbing || 'Ust. Sulhan, S.Pd.I'}`;
+
+    // Pasang Logo Yayasan & Pasfoto Santri di Lembar Rapor Tahfidz
+    document.getElementById('kopLogoYayasan').src = logoKop;
+    document.getElementById('raporPasFoto').src = fotoSantri;
+  };
+
+  // Inisialisasi awal
+  updateStatusLoginUI();
+</script>
+<!-- === MODUL TAMBAHAN: PENGINGAT ADZAN & SURAT PILIHAN (HEADER HIJAU TETAP TAMPIL) === -->
+<style>
+  .ktc-addon-view {
+    display: none;
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    color: #1e293b;
+    font-family: inherit;
+  }
+  .ktc-addon-view.active {
+    display: block;
+  }
+  .ktc-addon-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ktc-addon-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0;
+  }
+  .ktc-addon-controls select,
+  .ktc-addon-controls button {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .ktc-addon-controls button.primary {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ktc-adzan-banner {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .ktc-prayer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px;
+    margin: 14px 0 18px;
+  }
+  .ktc-prayer-box {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    text-align: center;
+  }
+  .ktc-prayer-box.next {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+  }
+  .ktc-prayer-box .name {
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .ktc-prayer-box .time {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .ktc-audio-box {
+    padding: 14px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-top: 12px;
+  }
+  .ktc-audio-box audio {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .ktc-surah-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .ktc-surah-tab {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ktc-surah-tab.active {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+  }
+  .ktc-ayat-list {
+    margin-top: 16px;
+    padding-right: 4px;
+  }
+  .ktc-ayat-item {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .ktc-ayat-arab {
+    direction: rtl;
+    text-align: right;
+    font-size: 24px;
+    line-height: 2;
+    font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+    color: #0f172a;
+  }
+  .ktc-ayat-num {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  .ktc-ayat-id {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #334155;
+  }
+</style>
+
+<!-- Halaman 1: Pengingat Adzan & MP3 Adzan -->
+<section id="ktc-view-adzan" class="ktc-addon-view" aria-label="Pengingat Adzan dan MP3 Adzan">
+  <button type="button" class="ktc-addon-back" data-ktc-close>← Beranda</button>
+  <h2>🕌 Pengingat Adzan &amp; MP3 Adzan</h2>
+  <p>Pilih kota besar di Indonesia untuk melihat jadwal shalat harian, hitung mundur otomatis, dan memutar audio adzan.</p>
+
+  <div class="ktc-addon-controls">
+    <label for="ktc-city-select"><strong>Kota:</strong></label>
+    <select id="ktc-city-select">
+      <option value="Depok">Depok (Jawa Barat)</option>
+      <option value="Jakarta">Jakarta (DKI Jakarta)</option>
+      <option value="Bekasi">Bekasi (Jawa Barat)</option>
+      <option value="Bogor">Bogor (Jawa Barat)</option>
+      <option value="Bandung">Bandung (Jawa Barat)</option>
+      <option value="Semarang">Semarang (Jawa Tengah)</option>
+      <option value="Yogyakarta">Yogyakarta (DI Yogyakarta)</option>
+      <option value="Surabaya">Surabaya (Jawa Timur)</option>
+      <option value="Medan">Medan (Sumatera Utara)</option>
+      <option value="Palembang">Palembang (Sumatera Selatan)</option>
+      <option value="Padang">Padang (Sumatera Barat)</option>
+      <option value="Pekanbaru">Pekanbaru (Riau)</option>
+      <option value="Denpasar">Denpasar (Bali)</option>
+      <option value="Balikpapan">Balikpapan (Kalimantan Timur)</option>
+      <option value="Makassar">Makassar (Sulawesi Selatan)</option>
+    </select>
+    <button type="button" id="ktc-alarm-toggle" class="primary">Aktifkan Pengingat Otomatis</button>
+  </div>
+
+  <div id="ktc-adzan-status" class="ktc-adzan-banner">Memuat jadwal shalat...</div>
+  <div id="ktc-prayer-grid" class="ktc-prayer-grid"></div>
+
+  <div class="ktc-audio-box">
+    <div class="ktc-addon-controls" style="margin: 0;">
+      <label for="ktc-adzan-mp3"><strong>Pilihan MP3 Adzan:</strong></label>
+            <select id="ktc-adzan-mp3">
+        <option value="https://islamcan.com">Adzan Makkah (Al-Haram)</option>
+        <option value="https://islamcan.com">Adzan Madinah (Al-Nabawi)</option>
+        <option value="https://islamcan.com">Adzan Subuh Merdu</option>
+      </select>
+      <button type="button" id="ktc-adzan-play">Putar Adzan</button>
+    </div>
+    <audio id="ktc-adzan-player" controls preload="none" src="https://islamcan.com"></audio>
+    <div id="ktc-adzan-audio-note" style="font-size: 13px; color: #b91c1c; margin-top: 6px;"></div>
+  </div>
+</section>
+
+<!-- Halaman 2: Surat Pilihan (Al-Waqi'ah, Yaasiin, Ar-Rahman, Al-Kahfi) -->
+<section id="ktc-view-surah" class="ktc-addon-view" aria-label="Surat Pilihan Al-Quran">
+  <button type="button" class="ktc-addon-back" data-ktc-close>← Beranda</button>
+  <h2>📖 Surat Pilihan Al-Qur'an</h2>
+  <p>Bacaan teks Arab, terjemahan Bahasa Indonesia, dan pemutar suara murottal.</p>
+
+  <div class="ktc-surah-tabs" id="ktc-surah-tabs">
+    <button type="button" class="ktc-surah-tab active" data-surah="56">Al-Waqi'ah (56)</button>
+    <button type="button" class="ktc-surah-tab" data-surah="36">Yaasiin (36)</button>
+    <button type="button" class="ktc-surah-tab" data-surah="55">Ar-Rahman (55)</button>
+    <button type="button" class="ktc-surah-tab" data-surah="18">Al-Kahfi (18)</button>
+  </div>
+
+  <div class="ktc-audio-box">
+    <div id="ktc-surah-meta"><strong>Memuat surat...</strong></div>
+    <audio id="ktc-surah-player" controls preload="none"></audio>
+  </div>
+
+  <div id="ktc-ayat-list" class="ktc-ayat-list"></div>
+</section>
+
+<script>
+(function () {
+  var viewAdzan = document.getElementById("ktc-view-adzan");
+  var viewSurah = document.getElementById("ktc-view-surah");
+  var hiddenElements = [];
+  var homeSection = null;
+
+  function findMenuCardContainer() {
+    var headings = document.querySelectorAll("h3");
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i].textContent.indexOf("Profil & Kontak") !== -1) {
+        var card = headings[i].closest("div, article, button, a");
+        if (card && card.parentElement) {
+          return { container: card.parentElement, sampleCard: card };
+        }
+      }
+    }
+    return null;
+  }
+
+  function containsHeader(el) {
+    if (!el) return false;
+    if (el.tagName === "HEADER") return true;
+    if (el.querySelector && el.querySelector("header")) return true;
+    var text = el.textContent || "";
+    return (
+      text.indexOf("Kampoeng Tahfidz Cilik") !== -1 &&
+      text.indexOf("Profil & Kontak") === -1
+    );
+  }
+
+  // Naik dari grid kartu ke blok bagian beranda tepat sebelum pembungkus yang ikut memuat header hijau
+  function findHomeSection(gridEl) {
+    var cur = gridEl;
+    while (cur && cur.parentElement && cur.parentElement !== document.body) {
+      if (containsHeader(cur.parentElement)) {
+        return cur;
+      }
+      cur = cur.parentElement;
+    }
+    return gridEl;
+  }
+
+  function cloneMenuCard(sampleCard, icon, title, subtitle, onClick) {
+    var el = sampleCard.cloneNode(true);
+    el.removeAttribute("id");
+    el.removeAttribute("onclick");
+    var h3 = el.querySelector("h3");
+    var p = el.querySelector("p");
+    if (h3) h3.textContent = title;
+    if (p) p.textContent = subtitle;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var trimmed = node.nodeValue.trim();
+      if (trimmed && trimmed !== title && trimmed !== subtitle && trimmed.length <= 4) {
+        node.nodeValue = icon;
+        break;
+      }
+    }
+    el.style.cursor = "pointer";
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      onClick();
+    });
+    return el;
+  }
+
+  function hideHomeOnly() {
+    if (hiddenElements.length > 0 || !homeSection || !homeSection.parentElement) return;
+    Array.prototype.forEach.call(homeSection.parentElement.children, function (sib) {
+      if (
+        sib === viewAdzan ||
+        sib === viewSurah ||
+        sib.tagName === "SCRIPT" ||
+        sib.tagName === "STYLE" ||
+        containsHeader(sib)
+      ) {
+        return;
+      }
+      hiddenElements.push({ el: sib, prevDisplay: sib.style.display });
+      sib.style.display = "none";
+    });
+  }
+
+  function restoreHome() {
+    hiddenElements.forEach(function (item) {
+      item.el.style.display = item.prevDisplay;
+    });
+    hiddenElements = [];
+  }
+
+  function closeAllAddonViews() {
+    viewAdzan.classList.remove("active");
+    viewSurah.classList.remove("active");
+    restoreHome();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function openAddonView(target) {
+    hideHomeOnly();
+    viewAdzan.classList.remove("active");
+    viewSurah.classList.remove("active");
+    target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  document.querySelectorAll("[data-ktc-close]").forEach(function (btn) {
+    btn.addEventListener("click", closeAllAddonViews);
+  });
+
+  var found = findMenuCardContainer();
+  if (found) {
+    homeSection = findHomeSection(found.container);
+    if (homeSection && homeSection.parentElement) {
+      homeSection.parentElement.insertBefore(viewAdzan, homeSection.nextSibling);
+      homeSection.parentElement.insertBefore(viewSurah, viewAdzan.nextSibling);
+    }
+
+    var cardAdzan = cloneMenuCard(
+      found.sampleCard,
+      "🕌",
+      "Pengingat & MP3 Adzan",
+      "Jadwal kota besar & audio adzan",
+      function () {
+        openAddonView(viewAdzan);
+        loadPrayerTimes(citySelect.value);
+      }
+    );
+    var cardSurah = cloneMenuCard(
+      found.sampleCard,
+      "📖",
+      "Surat Pilihan",
+      "Al-Waqi'ah, Yaasiin, Ar-Rahman & Al-Kahfi",
+      function () {
+        openAddonView(viewSurah);
+        if (!surahCache[currentSurahNo]) loadSurah(currentSurahNo);
+      }
+    );
+    found.container.appendChild(cardAdzan);
+    found.container.appendChild(cardSurah);
+  }
+
+  // --- Logika Jadwal & Pengingat Adzan ---
+  var citySelect = document.getElementById("ktc-city-select");
+  var statusEl = document.getElementById("ktc-adzan-status");
+  var gridEl = document.getElementById("ktc-prayer-grid");
+  var mp3Select = document.getElementById("ktc-adzan-mp3");
+  var adzanPlayer = document.getElementById("ktc-adzan-player");
+  var adzanHost = ["https:", "", "www." + "islamcan" + ".com", "audio", "adhan", ""].join("/");
+  var adzanTracks = ["azan1.mp3", "azan2.mp3", "azan3.mp3"];
+
+  Array.prototype.forEach.call(mp3Select.options, function (opt, index) {
+    opt.value = adzanHost + (adzanTracks[index] || adzanTracks[0]);
+  });
+
+  adzanPlayer.src = mp3Select.value;
+
+  var playBtn = document.getElementById("ktc-adzan-play");
+  var alarmBtn = document.getElementById("ktc-alarm-toggle");
+
+  var prayerLabels = [
+    ["Fajr", "Subuh"],
+    ["Dhuhr", "Dzuhur"],
+    ["Asr", "Ashar"],
+    ["Maghrib", "Maghrib"],
+    ["Isha", "Isya"]
+  ];
+  var timingsMap = {};
+  var alarmActive = false;
+  var lastTriggeredKey = "";
+
+  function cleanTime(str) {
+    return String(str || "").split(" ")[0].slice(0, 5);
+  }
+
+  function loadPrayerTimes(city) {
+    statusEl.textContent = "Memuat jadwal shalat untuk Kota " + city + "...";
+        var now = new Date();
+    var dd = String(now.getDate()).padStart(2, "0");
+    var mm = String(now.getMonth() + 1).padStart(2, "0");
+    var yyyy = now.getFullYear();
+    var baseApi = "https://" + "aladhan.com" + "/v1/timingsByCity/";
+    var url =
+      baseApi +
+      dd + "-" + mm + "-" + yyyy +
+      "?city=" + encodeURIComponent(city) +
+      "&country=Indonesia&method=20";
+    fetch(url)
+
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        var timings = (json.data && json.data.timings) || {};
+        timingsMap = {};
+        prayerLabels.forEach(function (pair) {
+          timingsMap[pair[0]] = cleanTime(timings[pair[0]]);
+        });
+        renderPrayerGrid(city);
+      })
+      .catch(function () {
+        statusEl.textContent = "Gagal memuat jadwal otomatis. Periksa koneksi internet Anda.";
+      });
+  }
+
+  function renderPrayerGrid(city) {
+    var now = new Date();
+    var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    var nextPair = null;
+    var minDiff = Infinity;
+
+    prayerLabels.forEach(function (pair) {
+      var t = timingsMap[pair[0]];
+      if (!t) return;
+      var parts = t.split(":").map(Number);
+      var sec = parts[0] * 3600 + parts[1] * 60;
+      var diff = sec - nowSec;
+      if (diff >= 0 && diff < minDiff) {
+        minDiff = diff;
+        nextPair = pair;
+      }
+    });
+
+    if (!nextPair) {
+      nextPair = prayerLabels[0];
+      var subuhParts = (timingsMap.Fajr || "04:30").split(":").map(Number);
+      minDiff = 86400 - nowSec + subuhParts[0] * 3600 + subuhParts[1] * 60;
+    }
+
+    var hrs = Math.floor(minDiff / 3600);
+    var mins = Math.floor((minDiff % 3600) / 60);
+    var secs = minDiff % 60;
+    statusEl.innerHTML =
+      "<strong>Kota " + city + "</strong> — Berikutnya: <strong>" +
+      nextPair[1] + " (" + timingsMap[nextPair[0]] + ")</strong> dalam " +
+      String(hrs).padStart(2, "0") + ":" +
+      String(mins).padStart(2, "0") + ":" +
+      String(secs).padStart(2, "0");
+
+    gridEl.innerHTML = prayerLabels
+      .map(function (pair) {
+        var isNext = nextPair && nextPair[0] === pair[0];
+        return (
+          '<div class="ktc-prayer-box' + (isNext ? " next" : "") + '">' +
+          '<div class="name">' + pair[1] + "</div>" +
+          '<div class="time">' + (timingsMap[pair[0]] || "--:--") + "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    if (alarmActive) {
+      var hhmm =
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+      var todayKey = now.toDateString() + "-" + hhmm;
+      prayerLabels.forEach(function (pair) {
+        if (timingsMap[pair[0]] === hhmm && lastTriggeredKey !== todayKey) {
+          lastTriggeredKey = todayKey;
+          adzanPlayer.src = mp3Select.value;
+          adzanPlayer.play().catch(function () {});
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Waktu Shalat " + pair[1] + " - " + city, {
+              body: "Saatnya menunaikan shalat " + pair[1] + " (" + hhmm + ")."
+            });
+          }
+        }
+      });
+    }
+  }
+
+  setInterval(function () {
+    if (Object.keys(timingsMap).length > 0) {
+      renderPrayerGrid(citySelect.value);
+    }
+  }, 1000);
+
+  citySelect.addEventListener("change", function () {
+    loadPrayerTimes(citySelect.value);
+  });
+
+  mp3Select.addEventListener("change", function () {
+    adzanPlayer.src = mp3Select.value;
+  });
+
+  playBtn.addEventListener("click", function () {
+    adzanPlayer.src = mp3Select.value;
+    adzanPlayer.play().catch(function () {});
+  });
+
+  alarmBtn.addEventListener("click", function () {
+    alarmActive = !alarmActive;
+    alarmBtn.textContent = alarmActive
+      ? "Pengingat Otomatis: AKTIF"
+      : "Aktifkan Pengingat Otomatis";
+    if (alarmActive && "Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+  });
+
+  // --- Logika Surat Pilihan ---
+  var surahTabs = document.querySelectorAll(".ktc-surah-tab");
+  var surahMeta = document.getElementById("ktc-surah-meta");
+  var surahPlayer = document.getElementById("ktc-surah-player");
+  var ayatList = document.getElementById("ktc-ayat-list");
+  var surahCache = {};
+  var currentSurahNo = 56;
+
+  function renderSurah(data) {
+    surahMeta.innerHTML =
+      "<strong>QS. " + data.namaLatin + " (" + data.nama + ")</strong> — " +
+      data.arti + " • " + data.jumlahAyat + " ayat (Qari: Misyari Rasyid Al-Afasy)";
+    var audioUrl =
+      (data.audioFull && (data.audioFull["05"] || Object.values(data.audioFull)[0])) || "";
+    if (audioUrl && surahPlayer.src !== audioUrl) {
+      surahPlayer.src = audioUrl;
+    }
+    ayatList.innerHTML = (data.ayat || [])
+      .map(function (item) {
+        return (
+          '<div class="ktc-ayat-item">' +
+          '<span class="ktc-ayat-num">Ayat ' + item.nomorAyat + "</span>" +
+          '<div class="ktc-ayat-arab">' + item.teksArab + "</div>" +
+          '<div class="ktc-ayat-id">' + item.teksIndonesia + "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
+  function loadSurah(no) {
+    currentSurahNo = no;
+    if (surahCache[no]) {
+      renderSurah(surahCache[no]);
+      return;
+    }
+    surahMeta.innerHTML = "<strong>Memuat surat...</strong>";
+    ayatList.innerHTML = "";
+    fetch("https://equran.id/api/v2/surat/" + no)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (json) {
+        if (json && json.data) {
+          surahCache[no] = json.data;
+          renderSurah(json.data);
+        } else {
+          throw new Error("Data kosong");
+        }
+      })
+      .catch(function () {
+        surahMeta.innerHTML = "<strong>Gagal memuat ayat. Pastikan perangkat terhubung ke internet.</strong>";
+      });
+  }
+
+  surahTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      surahTabs.forEach(function (t) { t.classList.remove("active"); });
+      tab.classList.add("active");
+      loadSurah(Number(tab.getAttribute("data-surah")));
+    });
+  });
+})();
+</script>
+<!-- === AKHIR MODUL TAMBAHAN === -->
+
+</body>
+</html>

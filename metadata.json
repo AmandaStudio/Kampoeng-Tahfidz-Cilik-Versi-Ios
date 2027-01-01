@@ -1,0 +1,6 @@
+{
+  "name": "Kampoeng Tahfidz Cilik",
+  "description": "Portal Informasi Pesantren, Rapor Tahfidz, Buku Penghubung Wali Santri, Jadwal Adzan, dan Surat Pilihan Al-Qur'an — Yayasan Qoiman Qurroul Quran.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
